@@ -3,16 +3,43 @@
 "use client";
 
 import { useState } from "react";
-export default function Home() {
+import { motion } from "motion/react";
+import Scene3D from "./components/Scene";
 
+const reveal = {
+  hidden: { opacity: 0, y: 45 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" as const },
+  },
+};
+
+export default function Home() {
   const [message, setMessage] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const skills = [
+    { name: "HTML", level: "Beginner" },
+    { name: "CSS", level: "Beginner" },
+    { name: "JavaScript", level: "Learning" },
+    { name: "Next.js", level: "Learning" },
+    { name: "React", level: "Learning" },
+    { name: "WordPress", level: "Learning" },
+  ];
 
   return (
     <main>
       {/* NAVBAR */}
-      <nav className="navbar">
-        <h2 className="logo">WAQAS.</h2>
+      <motion.nav
+        className="navbar"
+        initial={{ opacity: 0, y: -40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <motion.h2 className="logo" whileHover={{ scale: 1.08 }}>
+          WAQAS.
+        </motion.h2>
 
         <button
           className="menu-toggle"
@@ -24,43 +51,112 @@ export default function Home() {
         </button>
 
         <ul className={menuOpen ? "nav-links active" : "nav-links"}>
-          <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
-          <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
-          <li><a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a></li>
-          <li><a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a></li>
-          <li><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></li>
+          {["Home", "About", "Skills", "Projects", "Contact"].map(
+            (item, index) => (
+              <motion.li
+                key={item}
+                initial={{ opacity: 0, y: -15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + index * 0.1 }}
+              >
+                <a
+                  href={`#${item.toLowerCase()}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item}
+                </a>
+              </motion.li>
+            )
+          )}
         </ul>
-      </nav>
+      </motion.nav>
 
       {/* HOME */}
       <section className="hero" id="home">
-        <img
+        <motion.img
           src="/waqas.jpeg"
           alt="Waqas Najam"
           className="profile-img"
+          initial={{ opacity: 0, scale: 0.65, y: 40 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          whileHover={{ scale: 1.05, rotate: 2 }}
         />
 
-        <p className="welcome">WELCOME TO MY PORTFOLIO</p>
-        <h1><span>Waqas Najam</span></h1>
-        <h2>I'm a Web Developer</h2>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.3 }}
+        >
+          <Scene3D />
+        </motion.div>
 
-        <p>
+        <motion.p
+          className="welcome"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+        >
+          WELCOME TO MY PORTFOLIO
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          <span>Waqas Najam</span>
+        </motion.h1>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+        >
+          I'm a Web Developer
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+        >
           I create modern and beautiful websites using Next.js
           and web technologies.
-        </p>
+        </motion.p>
 
-        <div className="hero-buttons">
+        <motion.div
+          className="hero-buttons"
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.1 }}
+        >
           <a href="#about" className="hero-btn primary-btn">About Me</a>
           <a href="#skills" className="hero-btn secondary-btn">My Skills</a>
-        </div>
+        </motion.div>
 
-        <a href="#contact" className="btn">Contact Me</a>
+        <motion.a
+          href="#contact"
+          className="btn"
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          Contact Me
+        </motion.a>
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="section">
-        <h2>About Me</h2>
-        <div className="about-content">
+      <motion.section
+        id="about"
+        className="section"
+        variants={reveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
+        <motion.h2 variants={reveal}>About Me</motion.h2>
+
+        <motion.div className="about-content" variants={reveal}>
           <p>
             Hello! My name is Waqas Najam. I am a beginner Web
             Developer. I enjoy creating modern, responsive and
@@ -69,63 +165,104 @@ export default function Home() {
           <p>
             My goal is to become a professional Full Stack Web Developer.
           </p>
-        </div>
-      </section>
+        </motion.div>
+      </motion.section>
 
       {/* SKILLS */}
-      <section id="skills" className="section">
-        <h2>My Skills</h2>
+      <motion.section
+        id="skills"
+        className="section"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={reveal}
+      >
+        <motion.h2 variants={reveal}>My Skills</motion.h2>
 
         <div className="skills-container">
-          {[
-            { name: "HTML", level: "Beginner" },
-            { name: "CSS", level: "Beginner" },
-            { name: "JavaScript", level: "Learning" },
-            { name: "Next.js", level: "Learning" },
-            { name: "React", level: "Learning" },
-            { name: "WordPress", level: "Learning" },
-          ].map((skill) => (
-            <div className="skill-card" key={skill.name}>
+          {skills.map((skill, index) => (
+            <motion.div
+              className="skill-card"
+              key={skill.name}
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: index * 0.1, duration: 0.6 }}
+              whileHover={{ y: -10, scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+            >
               <h3>{skill.name}</h3>
               <div className="skill-bar">
                 <div className="skill-progress"></div>
               </div>
               <p>{skill.level}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* PROJECTS */}
-      <section id="projects" className="section">
-        <h2>My Projects</h2>
+      <motion.section
+        id="projects"
+        className="section"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={reveal}
+      >
+        <motion.h2 variants={reveal}>My Projects</motion.h2>
 
         <div className="projects-container">
-          <div className="project-card">
-            <h3>Portfolio Website</h3>
-            <p>My personal portfolio website built with Next.js and CSS.</p>
-            <span>HTML | CSS | Next.js</span>
-          </div>
-
-          <div className="project-card">
-            <h3>Online Store</h3>
-            <p>A modern online shopping website design.</p>
-            <span>WordPress | CSS</span>
-          </div>
-
-          <div className="project-card">
-            <h3>Web Design</h3>
-            <p>Creative and responsive website layouts.</p>
-            <span>HTML | CSS</span>
-          </div>
+          {[
+            {
+              title: "Portfolio Website",
+              description:
+                "My personal portfolio website built with Next.js and CSS.",
+              tools: "HTML | CSS | Next.js",
+            },
+            {
+              title: "Online Store",
+              description: "A modern online shopping website design.",
+              tools: "WordPress | CSS",
+            },
+            {
+              title: "Web Design",
+              description: "Creative and responsive website layouts.",
+              tools: "HTML | CSS",
+            },
+          ].map((project, index) => (
+            <motion.div
+              className="project-card"
+              key={project.title}
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: index * 0.15 }}
+              whileHover={{ y: -10, scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <span>{project.tools}</span>
+            </motion.div>
+          ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* CONTACT */}
-      <section id="contact" className="section">
-        <h2>Contact Me</h2>
+      <motion.section
+        id="contact"
+        className="section"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={reveal}
+      >
+        <motion.h2 variants={reveal}>Contact Me</motion.h2>
 
-        <div className="contact-card">
+        <motion.div className="contact-card" variants={reveal}>
           <p>Let's work together!</p>
 
           <form
@@ -141,15 +278,26 @@ export default function Home() {
               required
             />
 
-            <button type="submit" className="btn">
+            <motion.button
+              type="submit"
+              className="btn"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
               Send Message
-            </button>
+            </motion.button>
           </form>
-        </div>
-      </section>
+        </motion.div>
+      </motion.section>
 
       {/* FOOTER */}
-      <footer className="footer">
+      <motion.footer
+        className="footer"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="footer-content">
           <h2>WAQAS<span>.</span></h2>
 
@@ -176,18 +324,19 @@ export default function Home() {
           <p>© 2026 Waqas Najam. All Rights Reserved.</p>
           <p>Designed & Built by Waqas</p>
         </div>
-      </footer>
+      </motion.footer>
 
       {/* BACK TO TOP */}
-      <a
+      <motion.a
         href="#home"
         className="back-to-top"
         aria-label="Back to top"
         title="Back to Top"
+        whileHover={{ scale: 1.15, y: -5 }}
+        whileTap={{ scale: 0.9 }}
       >
         ↑
-      </a>
+      </motion.a>
     </main>
   );
 }
-
